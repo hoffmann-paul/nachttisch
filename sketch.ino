@@ -1,4 +1,3 @@
-
 #include <WiFi.h>
 #include <WebServer.h>
 #include <IRremote.hpp>
@@ -12,18 +11,10 @@
 #include <time.h>
 #include <math.h>
 
-// =====================================
-// WLAN
-// =====================================
-
 const char* ssid = "";
 const char* password = "";
 
 IPAddress expectedIP(192, 168, 178, 65);
-
-// =====================================
-// PINS
-// =====================================
 
 #define IR_SEND_PIN 4
 
@@ -35,15 +26,10 @@ IPAddress expectedIP(192, 168, 178, 65);
 #define OLED_SDA 21
 #define OLED_SCL 22
 
-// Snake-Steuerung
 #define SNAKE_UP_PIN 5
 #define SNAKE_DOWN_PIN 18
 #define SNAKE_LEFT_PIN 19
 #define SNAKE_RIGHT_PIN 23
-
-// =====================================
-// OLED
-// =====================================
 
 #define SCREEN_WIDTH 128
 #define SCREEN_HEIGHT 64
@@ -61,28 +47,12 @@ bool oledAvailable = false;
 const int OLED_W = 64;
 const int OLED_H = 128;
 
-// =====================================
-// TM1637
-// =====================================
-
 TM1637Display clockDisplay(CLK_PIN, DIO_PIN);
-
-// =====================================
-// WEBSERVER
-// =====================================
 
 WebServer server(80);
 
-// =====================================
-// ZEIT
-// =====================================
-
 const char* timezoneInfo =
   "CET-1CEST,M3.5.0,M10.5.0/3";
-
-// =====================================
-// WETTER
-// =====================================
 
 float temperature = 0;
 float humidity = 0;
@@ -106,26 +76,20 @@ const char* weatherURL =
   "weather_code,wind_speed_10m,pressure_msl"
   "&timezone=Europe%2FBerlin";
 
-// =====================================
-// MENÜ
-// =====================================
-
-// 0 = Wetter
-// 1 = Datum
-// 2 = WLAN
+// MENU:
+// -------------------
+// 0 = Weather
+// 1 = Date
+// 2 = Wifi
 // 3 = System
 // 4 = Animation
 // 5 = Snake
-// 6 = Stoppuhr
+// 6 = Stopwatch
 // 7 = Timer
 // 8 = Flappy Bird
 
 const int MENU_COUNT = 9;
 int currentMenu = 0;
-
-// =====================================
-// BUTTON MENÜ
-// =====================================
 
 bool buttonLastReading = HIGH;
 bool buttonStableState = HIGH;
@@ -137,10 +101,6 @@ bool longPressHandled = false;
 
 const unsigned long debounceDelay = 35;
 const unsigned long longPressTime = 800;
-
-// =====================================
-// ANIMATION
-// =====================================
 
 unsigned long lastAnimationFrame = 0;
 
